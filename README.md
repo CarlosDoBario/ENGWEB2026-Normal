@@ -115,13 +115,14 @@ Certifica-te de que tens o Docker Desktop a correr.
 
 Importa o dataset inicial para o MongoDB executando o seguinte comando:
 
-Bash
+**Bash**
 docker compose exec mongo mongoimport --db livraria --collection livros --file /dataset.json --jsonArray
+
 Reinicia o serviço da API para garantir o estabelecimento correto da ligação após a criação da coleção:
 
-Bash
+**Bash**
 docker compose restart api
+
 Acesso aos Serviços
 Interface Web: http://localhost:19021
-
 API de Dados: http://localhost:19020/api/livros
