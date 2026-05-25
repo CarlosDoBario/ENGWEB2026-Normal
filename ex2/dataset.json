@@ -1,0 +1,8 @@
+[
+  {"titulo": "1984", "autor": "George Orwell", "paginas": 328, "genero": "Distopia", "lido": true},
+  {"titulo": "O Principezinho", "autor": "Antoine de Saint-Exupéry", "paginas": 96, "genero": "Fábula", "lido": false},
+  {"titulo": "Duna", "autor": "Frank Herbert", "paginas": 412, "genero": "Ficção Científica", "lido": false},
+  {"titulo": "Cem Anos de Solidão", "autor": "Gabriel García Márquez", "paginas": 417, "genero": "Realismo Mágico", "lido": true},
+  {"titulo": "Crime e Castigo", "autor": "Fiódor Dostoiévski", "paginas": 544, "genero": "Romance Psicológico", "lido": false},
+  {"titulo": "Sapiens", "autor": "Yuval Noah Harari", "paginas": 443, "genero": "História", "lido": true}
+]

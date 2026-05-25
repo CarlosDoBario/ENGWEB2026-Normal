@@ -1,0 +1,19 @@
+services:
+  api:
+    build: ./api 
+    ports:
+      - "19020:19020"
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo
+    expose:
+      - "27017"
+    volumes:
+      - ./dataset.json:/dataset.json
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "19021:80"
+    volumes:
+      - ./nginx:/usr/share/nginx/html

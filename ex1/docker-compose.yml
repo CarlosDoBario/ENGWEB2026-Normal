@@ -1,0 +1,24 @@
+services:
+  mongoEW:
+    image: mongo:latest
+    container_name: mongoEW
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=jogostabuleiro
+    volumes:
+      - mongo_data_ex1:/data/db
+      - ./jogos.json:/docker-entrypoint-initdb.d/jogos.json
+
+  api_jogos:
+    build: .
+    container_name: api_jogos
+    ports:
+      - "17000:17000"
+    environment:
+      - MONGO_URI=mongodb://mongoEW:27017/jogostabuleiro
+    depends_on:
+      - mongoEW
+
+volumes:
+  mongo_data_ex1:

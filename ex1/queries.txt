@@ -1,0 +1,95 @@
+// 1. Quantos jogos estão registados na base de dados?
+
+db.jogos.countDocuments{}
+Resultado : 27
+
+// 2. Quantos jogos pertencem à categoria "Family"?
+db.jogos.countDocuments({ category: "Family" })
+Resultado : 8
+
+// 3. Qual a lista de autores (ordenada alfabeticamente e sem repetições)?
+db.jogos.aggregate([
+  { $unwind: "$autores" },
+  { $group: { _id: "$autores.name" } },
+  { $sort: { _id: 1 } }
+])
+
+Resultado :
+[
+  { _id: 'Alan R. Moon' },
+  { _id: 'Andreas Seyfarth' },
+  { _id: 'Antoine Bauza' },
+  { _id: 'Christian T. Petersen' },
+  { _id: 'Cole Wehrle' },
+  { _id: 'Donald X. Vaccarino' },
+  { _id: 'Elizabeth Hargrave' },
+  { _id: 'Eric M. Lang' },
+  { _id: 'Isaac Childres' },
+  { _id: 'Jacob Fryxelius' },
+  { _id: 'James A. Wilson' },
+  { _id: 'Jamey Stegmaier' },
+  { _id: 'Klaus Teuber' },
+  { _id: 'Klaus-Jürgen Wrede' },
+  { _id: 'Marc André' },
+  { _id: 'Martin Wallace' },
+  { _id: 'Mathias Wigge' },
+  { _id: 'Matt Leacock' },
+  { _id: 'Michael Kiesling' },
+  { _id: 'Min & Elwen' }
+]
+
+// 4. Qual a distribuição de jogos por ano de lançamento (quantos jogos foram lançados em cada ano)?
+db.jogos.aggregate([
+  { $group: { _id: "$year", quantidade: { $sum: 1 } } },
+  { $sort: { _id: 1 } }
+])
+
+Resultado:
+[
+  { _id: 1995, quantidade: 1 },
+  { _id: 2000, quantidade: 1 },
+  { _id: 2002, quantidade: 1 },
+  { _id: 2004, quantidade: 1 },
+  { _id: 2008, quantidade: 2 },
+  { _id: 2010, quantidade: 1 },
+  { _id: 2011, quantidade: 2 },
+  { _id: 2014, quantidade: 2 },
+  { _id: 2015, quantidade: 2 },
+  { _id: 2016, quantidade: 2 },
+  { _id: 2017, quantidade: 4 },
+  { _id: 2018, quantidade: 3 },
+  { _id: 2019, quantidade: 1 },
+  { _id: 2020, quantidade: 2 },
+  { _id: 2021, quantidade: 2 }
+]
+
+// 5. Qual a distribuição de jogos por editora (quantos jogos cada editora tem registados)?
+db.jogos.aggregate([
+  { $unwind: "$editoras" },
+  { $group: { _id: "$editoras.name", quantidade: { $sum: 1 } } },
+  { $sort: { _id: 1 } }
+])
+
+Resultado:
+[
+  { _id: 'CMON', quantidade: 1 },
+  { _id: 'Cephalofair Games', quantidade: 1 },
+  { _id: 'Czech Games Edition', quantidade: 2 },
+  { _id: 'Days of Wonder', quantidade: 1 },
+  { _id: 'Dire Wolf', quantidade: 1 },
+  { _id: 'Fantasy Flight Games', quantidade: 1 },
+  { _id: 'Feuerland Spiele', quantidade: 1 },
+  { _id: 'Flatout Games', quantidade: 1 },
+  { _id: 'FryxGames', quantidade: 1 },
+  { _id: 'Greater Than Games', quantidade: 1 },
+  { _id: 'Hans im Glück', quantidade: 1 },
+  { _id: 'IELLO', quantidade: 1 },
+  { _id: 'KOSMOS', quantidade: 1 },
+  { _id: 'Leder Games', quantidade: 1 },
+  { _id: 'Lookout Games', quantidade: 1 },
+  { _id: 'Plan B Games', quantidade: 1 },
+  { _id: 'Ravensburger', quantidade: 2 },
+  { _id: 'Repos Production', quantidade: 1 },
+  { _id: 'Rio Grande Games', quantidade: 1 },
+  { _id: 'Roxley', quantidade: 1 }
+]

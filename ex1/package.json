@@ -1,0 +1,14 @@
+{
+  "name": "api-jogos-tabuleiro",
+  "version": "1.0.0",
+  "description": "API de dados para o dataset de Jogos de Tabuleiro",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.3.0",
+    "swagger-ui-express": "^5.0.0" 
+  }
+}

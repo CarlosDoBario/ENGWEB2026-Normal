@@ -1,0 +1,129 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Jogos de Tabuleiro",
+    "version": "1.0.0",
+    "description": "API desenvolvida para o Exame de Engenharia Web 2026"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:17000"
+    }
+  ],
+  "paths": {
+    "/jogos": {
+      "get": {
+        "summary": "Devolve a lista de jogos ou filtra por editora",
+        "parameters": [
+          {
+            "name": "editora",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Nome da editora para filtrar os jogos"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Sucesso" }
+        }
+      },
+      "post": {
+        "summary": "Acrescenta um novo jogo à BD",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "id": "engweb-o-jogo",
+                  "name": "Engenharia Web: O Jogo de Sobrevivência",
+                  "year": 2026,
+                  "category": "Strategy",
+                  "minPlayers": 2,
+                  "maxPlayers": 4,
+                  "playingTimeMinutes": 90,
+                  "descriptionEN": "Students must code their way out of a Docker container.",
+                  "autores": [
+                    { "id": "jcr", "name": "José Carlos Ramalho" }
+                  ],
+                  "editoras": [
+                    { "id": "uminho", "name": "UMinho Editora", "country": "Portugal" }
+                  ],
+                  "mecanicas": [
+                    { "id": "dice-rolling", "name": "Dice Rolling" }
+                  ],
+                  "premios": []
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Criado com sucesso" }
+        }
+      }
+    },
+    "/jogos/{id}": {
+      "get": {
+        "summary": "Devolve toda a informação de um jogo",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Sucesso" },
+          "404": { "description": "Não encontrado" }
+        }
+      },
+      "put": {
+        "summary": "Altera o registo de um jogo",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "name": "Engenharia Web: Edição Especial",
+                  "year": 2027,
+                  "playingTimeMinutes": 120
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Atualizado com sucesso" }
+        }
+      },
+      "delete": {
+        "summary": "Elimina um jogo da BD",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "204": { "description": "Removido com sucesso" }
+        }
+      }
+    },
+    "/autores": {
+      "get": {
+        "summary": "Lista de autores ordenada alfabeticamente",
+        "responses": {
+          "200": { "description": "Sucesso" }
+        }
+      }
+    },
+    "/categorias": {
+      "get": {
+        "summary": "Lista de categorias ordenada alfabeticamente",
+        "responses": {
+          "200": { "description": "Sucesso" }
+        }
+      }
+    }
+  }
+}
